@@ -1,7 +1,9 @@
 # ADR-0007: URN Naming Pattern Flexibility and Underscore Support
 
 ## Status
-Accepted
+Accepted (partially superseded by [ADR-0009](0009-urn-nid-length-air.md))
+
+> **Erratum:** The URN namespace identifier (NID) was later changed from `ai` to `air` in [ADR-0009](0009-urn-nid-length-air.md). The pattern and example URNs below still use the historical `urn:ai:` form; the current scheme is `urn:air:<publisher>:<namespace>:<agent-name>`. The flexibility and underscore decisions in this ADR otherwise still apply.
 
 ## Context
 The Agentic Resource Discovery Naming Guide (`spec/urn-naming-guide.md`) and schema configurations enforce a domain-anchored URN namespace format:
