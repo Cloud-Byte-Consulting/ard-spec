@@ -1,0 +1,29 @@
+# Agentic-Resource-Discovery is consumed by `air` as a pipx-installable tool
+# (harness.manifest.yaml: urn:air:cbc:discovery:ard, kind: pipx). This pyproject
+# exposes the existing zero-dependency conformance CLI as the `conformance-test`
+# command so `pipx install .` (and the air install path) can succeed.
+#
+# jsonschema is an OPTIONAL extra: the CLI runs without it and only skips the
+# strict JSON-Schema check (install with `pipx install '.[schema]'`).
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ard-conformance"
+version = "0.9.0"
+description = "Agentic Resource Discovery (ARD) capability-manifest and registry conformance CLI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+keywords = ["ard", "agentic", "discovery", "conformance", "ai-catalog", "mcp"]
+dependencies = []
+
+[project.optional-dependencies]
+schema = ["jsonschema>=4"]
+
+# The conformance CLI is a standalone script (conformance/bin/conformance-test),
+# installed verbatim as the `conformance-test` command. Once it is refactored
+# into an importable module, prefer a [project.scripts] console entry point.
+[tool.setuptools]
+script-files = ["conformance/bin/conformance-test"]
